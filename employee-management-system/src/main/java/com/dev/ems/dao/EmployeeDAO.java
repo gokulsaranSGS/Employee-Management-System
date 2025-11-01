@@ -19,4 +19,13 @@ public class EmployeeDAO {
         String sql = "Insert into Employees (first_name,last_name,email,department,salary) values(? , ?,?,?,?)";
         return jdbcTemplate.update(sql,e.getFirstName(),e.getLastName(),e.getEmail(),e.getDepartment(),e.getSalary());
     }
+    public int deleteEmployee(int id){
+        String sql = "Delete from Employees where id = ?";
+        return jdbcTemplate.update(sql, id);
+    }
+
+    public int updateEmployee(Employee e){
+      String sql = "Update Employees set first_name = ? , last_name = ? , email = ? , department = ? , salary = ? where id = ?";
+      return jdbcTemplate.update(sql, e.getFirstName(),e.getLastName(),e.getEmail(),e.getDepartment(),e.getSalary(),e.getId());
+    }
 }
